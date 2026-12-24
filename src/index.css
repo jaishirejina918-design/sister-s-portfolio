@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #171719;
+  --color-midnight-elevated: #1f1f22;
+  --color-ivory: #f4efe5;
+  --color-ivory-deep: #ebe3d3;
+  --color-vermilion: #c74335;
+  --color-vermilion-deep: #a93428;
+  --color-moss: #89978a;
+  --color-gold: #b8a078;
+
+  --font-display: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-jp: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+:root {
+  color-scheme: dark light;
+  --bg-midnight: #171719;
+  --bg-ivory: #f4efe5;
+  --ink-midnight: #171719;
+  --ink-ivory: #f4efe5;
+  --accent-vermilion: #c74335;
+  --accent-moss: #89978a;
+  --accent-gold: #b8a078;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-display);
+  background-color: var(--bg-midnight);
+  color: var(--ink-ivory);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .yume-marquee-track,
+  .yume-marquee-track-reverse {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Custom typography helper classes */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Subtle analog film grain overlay rendered via inline SVG turbulence */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Seamless editorial marquee ticker (compositor-only translate3d) */
+@keyframes yume-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes yume-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.yume-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: yume-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.yume-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: yume-marquee-reverse 48s linear infinite;
+  will-change: transform;
+}
+
+.yume-marquee:hover .yume-marquee-track,
+.yume-marquee:hover .yume-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+/* Subtle editorial link underline */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: #c74335;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Hide default cursor only when custom cursor active on pointer-fine desktop */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Editorial scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171719;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3a3f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c74335;
+}
+
+/* Balanced display headings */
+.text-balance {
+  text-wrap: balance;
+}
